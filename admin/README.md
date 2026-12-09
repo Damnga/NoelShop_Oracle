@@ -9,7 +9,7 @@ Chạy trên server có container `oracle-db`: `docker exec -it oracle-db sqlplu
 | 4.2 Thêm/sửa/xoá tablespace, di chuyển datafile, autoextend, truy vấn thông tin | `02_tablespace_datafile.sql` | Có (`output/02_*.log`) |
 | 4.2 Khôi phục datafile bị mất | `03_recovery_datafile.sql` | Có (`output/03_*.log`) |
 | 4.3 User, phân quyền, profile (chức danh), role | `04_users_roles_profiles.sql` | Có (`output/04_*.log`) |
-| 4.4 Export / import 1 schema (Data Pump) | `05_export_import.sh` | Xem `output/05_*.log` |
+| 4.4 Export / import 1 schema (Data Pump) | `05_export_import.sh` | Có (`output/05_*.log`): export 7 bảng rồi import sang `NOEL_SHOP_COPY`, đối chiếu 18/18 sản phẩm, 6/6 đơn |
 
 ## Lưu ý riêng của Oracle Free trong Docker
 - Tablespace mặc định là **BIGFILE** (không `ADD DATAFILE` được, lỗi ORA-32771) → dùng `CREATE SMALLFILE TABLESPACE`.
