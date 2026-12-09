@@ -1,0 +1,110 @@
+Session altered.
+##### 1. THEM tablespace
+Tablespace created.
+##### 2. TRUY VAN thong tin tablespace / datafile
+TABLESPACE_NAME    STATUS    CONTENTS		   EXTENT_MAN SEGMEN
+------------------ --------- --------------------- ---------- ------
+DATA01		   ONLINE    PERMANENT		   LOCAL      AUTO
+DATA02		   ONLINE    PERMANENT		   LOCAL      AUTO
+HOANG_DATA	   ONLINE    PERMANENT		   LOCAL      AUTO
+INDEX01 	   ONLINE    PERMANENT		   LOCAL      AUTO
+NGADT_TBS	   ONLINE    PERMANENT		   LOCAL      AUTO
+NOEL_DATA	   ONLINE    PERMANENT		   LOCAL      AUTO
+NOEL_DEMO	   ONLINE    PERMANENT		   LOCAL      AUTO
+NOEL_TEMP	   ONLINE    TEMPORARY		   LOCAL      MANUAL
+SYSAUX		   ONLINE    PERMANENT		   LOCAL      AUTO
+SYSTEM		   ONLINE    PERMANENT		   LOCAL      MANUAL
+TEMP		   ONLINE    TEMPORARY		   LOCAL      MANUAL
+UNDOTBS1	   ONLINE    UNDO		   LOCAL      MANUAL
+USERS		   ONLINE    PERMANENT		   LOCAL      AUTO
+13 rows selected.
+TABLESPACE_NAME    FILE_NAME									    MB AUT     MAX_MB STATUS
+------------------ ------------------------------------------------------------------------ ---------- --- ---------- ---------
+DATA01		   /opt/oracle/oradata/oradata/data01.dbf					     5 NO	    0 AVAILABLE
+DATA02		   /opt/oracle/oradata/oradata/data02.dbf					    10 NO	    0 AVAILABLE
+HOANG_DATA	   /opt/oracle/oradata/FREE/FREEPDB1/hoang_data01.dbf				   100 YES	 1024 AVAILABLE
+INDEX01 	   /opt/oracle/oradata/oracle/oradata/index01.dbf				    10 YES	   50 AVAILABLE
+NGADT_TBS	   /opt/oracle/product/26ai/dbhomeFree/dbs/C:UserNgaNeNGADT01.dbf		    50 YES	  500 AVAILABLE
+NOEL_DATA	   /opt/oracle/oradata/FREE/FREEPDB1/noel_data01.dbf				    50 YES	  500 AVAILABLE
+NOEL_DEMO	   /opt/oracle/oradata/FREE/FREEPDB1/noel_demo01.dbf				    10 YES	  100 AVAILABLE
+SYSAUX		   /opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf				  1254 YES   33554432 AVAILABLE
+SYSTEM		   /opt/oracle/oradata/FREE/FREEPDB1/system01.dbf				   348 YES   33554432 AVAILABLE
+UNDOTBS1	   /opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf				    51 YES   33554432 AVAILABLE
+USERS		   /opt/oracle/oradata/FREE/FREEPDB1/users01.dbf				    11 YES	32768 AVAILABLE
+11 rows selected.
+TABLESPACE_NAME    FILE_NAME									    MB
+------------------ ------------------------------------------------------------------------ ----------
+TEMP		   /opt/oracle/oradata/FREE/FREEPDB1/temp01.dbf 				    10
+NOEL_TEMP	   /opt/oracle/oradata/FREE/FREEPDB1/noel_temp01.dbf				    20
+TABLESPACE_NAME      TOTAL_MB	 USED_MB    FREE_MB
+------------------ ---------- ---------- ----------
+DATA01			    5	       1	  4
+DATA02			   10	       1	  9
+HOANG_DATA		  100	       6	 94
+INDEX01 		   10	       1	  9
+NGADT_TBS		   50	       6	 44
+NOEL_DATA		   50	       7	 43
+NOEL_DEMO		   10	       1	  9
+SYSAUX			 1254	    1034	220
+SYSTEM			  348	     342	  6
+UNDOTBS1		   51	      22	 29
+USERS			   11	       3	  8
+11 rows selected.
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+SEGMENT_NAME															 SEGMENT_TYPE	    TABLESPACE_NAME	       KB
+-------------------------------------------------------------------------------------------------------------------------------- ------------------ ------------------ ----------
+NOEL_SHOP
+ADMINS																 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+CATEGORIES															 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+COUPONS 															 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+ORDERS																 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+ORDER_ITEMS															 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+ORDER_STATUS_HISTORY														 TABLE		    NOEL_DATA		       64
+NOEL_SHOP
+PRODUCTS															 TABLE		    NOEL_DATA		       64
+7 rows selected.
+     FILE# NAME 								    STATUS  ENABLED
+---------- ------------------------------------------------------------------------ ------- ----------
+	47 /opt/oracle/oradata/FREE/FREEPDB1/noel_data01.dbf			    ONLINE  READ WRITE
+	49 /opt/oracle/oradata/FREE/FREEPDB1/noel_demo01.dbf			    ONLINE  READ WRITE
+##### 3. SUA tablespace
+Tablespace altered.
+Database altered.
+Database altered.
+FILE_NAME								 AUT	     MB     MAX_MB
+------------------------------------------------------------------------ --- ---------- ----------
+/opt/oracle/oradata/FREE/FREEPDB1/noel_demo01.dbf			 YES	     10        100
+/opt/oracle/oradata/FREE/FREEPDB1/noel_demo02.dbf			 YES	      8 	50
+Database altered.
+FILE_NAME								 AUT
+------------------------------------------------------------------------ ---
+/opt/oracle/oradata/FREE/FREEPDB1/noel_demo01.dbf			 YES
+/opt/oracle/oradata/FREE/FREEPDB1/noel_demo02.dbf			 NO
+Tablespace altered.
+Tablespace altered.
+TABLESPACE_NAME    STATUS
+------------------ ---------
+NOEL_LAB	   READ ONLY
+Tablespace altered.
+Tablespace altered.
+Tablespace altered.
+##### 4. DI CHUYEN datafile
+Tablespace altered.
+Tablespace altered.
+Tablespace altered.
+FILE_NAME								 STATUS
+------------------------------------------------------------------------ ---------
+/opt/oracle/oradata/FREE/FREEPDB1/noel_demo01.dbf			 AVAILABLE
+/opt/oracle/oradata/FREE/FREEPDB1/moved/noel_demo02.dbf 		 AVAILABLE
+##### 5. XOA tablespace (kem file vat ly)
+Tablespace dropped.
+TABLESPACE_NAME
+------------------
+NOEL_DATA
+NOEL_TEMP

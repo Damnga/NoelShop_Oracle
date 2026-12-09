@@ -6,5 +6,8 @@ target/
 .idea/
 .vscode/
 *.log
+!admin/output/*.log
 *.dmp
 *.docx
+.env
+uploads/

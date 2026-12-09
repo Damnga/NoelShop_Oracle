@@ -1,0 +1,29 @@
+Session altered.
+##### 1. Tao tablespace thu + bang co du lieu
+Tablespace created.
+User altered.
+Table created.
+5 rows created.
+Commit complete.
+   SO_DONG
+----------
+	 5
+##### 2. SAO LUU: offline normal roi chep datafile
+Tablespace altered.
+##### 3. MO PHONG MAT FILE (xoa datafile)
+-> thu dua tablespace online: se bao loi ORA-01157 / ORA-01110
+ALTER TABLESPACE NOEL_REC ONLINE
+*
+ERROR at line 1:
+ORA-01157: cannot identify/lock data file 52 - see DBWR trace file
+ORA-01110: data file 52: '/opt/oracle/oradata/FREE/FREEPDB1/noel_rec01.dbf'
+Help: https://docs.oracle.com/error-help/db/ora-01157/
+##### 4. KHOI PHUC: chep ban sao luu tro lai va online
+Tablespace altered.
+TABLESPACE_NAME 	       STATUS
+------------------------------ ---------
+NOEL_REC		       ONLINE
+SO_DONG_SAU_KHOI_PHUC
+---------------------
+		    5
+##### 5. Don dep

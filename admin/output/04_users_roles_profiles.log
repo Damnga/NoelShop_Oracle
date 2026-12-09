@@ -1,0 +1,161 @@
+Session altered.
+##### 1. PROFILE (chuc danh/gioi han tai nguyen + chinh sach mat khau)
+Profile created.
+Profile created.
+PROFILE        RESOURCE_NAME		LIMIT
+-------------- ------------------------ --------------
+NOEL_STAFF_PRO FAILED_LOGIN_ATTEMPTS	3
+FILE
+NOEL_STAFF_PRO IDLE_TIME		30
+FILE
+NOEL_STAFF_PRO PASSWORD_LIFE_TIME	90
+FILE
+NOEL_STAFF_PRO SESSIONS_PER_USER	3
+FILE
+NOEL_VIEWER_PR FAILED_LOGIN_ATTEMPTS	5
+OFILE
+NOEL_VIEWER_PR IDLE_TIME		10
+OFILE
+NOEL_VIEWER_PR PASSWORD_LIFE_TIME	30
+OFILE
+NOEL_VIEWER_PR SESSIONS_PER_USER	1
+OFILE
+8 rows selected.
+##### 2. ROLE (chuc danh nghiep vu) + gan quyen doi tuong
+Role created.
+Role created.
+Role created.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+##### 3. USER (dung tablespace NOEL_DATA, gan profile + role)
+User created.
+User created.
+User created.
+Grant succeeded.
+Grant succeeded.
+Grant succeeded.
+User altered.
+##### 4. TRUY VAN user / role / quyen
+USERNAME	 ACCOUNT_STATUS 		  PROFILE	 DEFAULT_TABLESPACE
+---------------- -------------------------------- -------------- ------------------------------
+NOEL_MANAGER	 OPEN				  NOEL_STAFF_PRO NOEL_DATA
+						  FILE
+NOEL_SHOP	 OPEN				  DEFAULT	 NOEL_DATA
+NOEL_STAFF1	 OPEN				  NOEL_STAFF_PRO NOEL_DATA
+						  FILE
+NOEL_VIEWER	 OPEN				  NOEL_VIEWER_PR NOEL_DATA
+						  OFILE
+GRANTEE 	 GRANTED_ROLE
+---------------- ----------------
+NOEL_MANAGER	 NOEL_MANAGER_ROL
+		 E
+NOEL_MANAGER_ROL NOEL_STAFF_ROLE
+E
+NOEL_STAFF1	 NOEL_STAFF_ROLE
+NOEL_STAFF_ROLE  NOEL_VIEWER_ROLE
+NOEL_VIEWER	 NOEL_VIEWER_ROLE
+GRANTEE 	 OWNER	      TABLE_NAME	 PRIVILEGE
+---------------- ------------ ------------------ ----------------------
+NOEL_MANAGER_ROL NOEL_SHOP    PRODUCTS		 DELETE
+E
+NOEL_MANAGER_ROL NOEL_SHOP    PRODUCTS		 INSERT
+E
+NOEL_MANAGER_ROL NOEL_SHOP    PRODUCTS		 UPDATE
+E
+NOEL_MANAGER_ROL NOEL_SHOP    V_ORDER_SUMMARY	 SELECT
+E
+NOEL_STAFF_ROLE  NOEL_SHOP    ORDERS		 SELECT
+NOEL_STAFF_ROLE  NOEL_SHOP    ORDERS		 UPDATE
+NOEL_STAFF_ROLE  NOEL_SHOP    ORDER_ITEMS	 SELECT
+NOEL_VIEWER_ROLE NOEL_SHOP    CATEGORIES	 SELECT
+NOEL_VIEWER_ROLE NOEL_SHOP    PRODUCTS		 SELECT
+9 rows selected.
+GRANTEE 	 OWNER	      TABLE_NAME	 COLUMN_NAME															  PRIVILEGE
+---------------- ------------ ------------------ -------------------------------------------------------------------------------------------------------------------------------- ----------------------
+NOEL_STAFF_ROLE  NOEL_SHOP    PRODUCTS		 STOCK																  UPDATE
+GRANTEE 	 PRIVILEGE
+---------------- ----------------------
+NOEL_SHOP	 CREATE PROCEDURE
+NOEL_SHOP	 CREATE SEQUENCE
+NOEL_SHOP	 CREATE SESSION
+NOEL_SHOP	 CREATE SYNONYM
+NOEL_SHOP	 CREATE TABLE
+NOEL_SHOP	 CREATE TRIGGER
+NOEL_SHOP	 CREATE VIEW
+NOEL_VIEWER_ROLE CREATE SESSION
+8 rows selected.
+##### 5. KIEM CHUNG phan quyen
+-- NOEL_VIEWER chi doc duoc san pham, khong xem duoc don hang, khong sua duoc
+  COUNT(*)
+----------
+	18
+SELECT COUNT(*) FROM noel_shop.orders
+                               *
+ERROR at line 1:
+ORA-00942: table or view "NOEL_SHOP"."ORDERS" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+UPDATE noel_shop.products SET price = 1 WHERE id = 1
+                 *
+ERROR at line 1:
+ORA-41900: missing UPDATE privilege on "NOEL_SHOP"."PRODUCTS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+-- NOEL_STAFF1 xem/sua don, chi sua cot stock cua san pham
+  COUNT(*)
+----------
+	 6
+1 row updated.
+UPDATE noel_shop.products SET price = price WHERE id = 1
+                 *
+ERROR at line 1:
+ORA-41900: missing UPDATE privilege on "NOEL_SHOP"."PRODUCTS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+DELETE FROM noel_shop.products WHERE id = 1
+                      *
+ERROR at line 1:
+ORA-41900: missing DELETE privilege on "NOEL_SHOP"."PRODUCTS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+Rollback complete.
+-- NOEL_MANAGER duoc them/sua san pham
+1 row updated.
+Rollback complete.
+##### 6. THU HOI quyen, KHOA / MO KHOA, DOI MAT KHAU, HET HAN
+Session altered.
+Revoke succeeded.
+Revoke succeeded.
+Revoke succeeded.
+User altered.
+USERNAME	 ACCOUNT_STATUS
+---------------- --------------------------------
+NOEL_VIEWER	 LOCKED
+User altered.
+User altered.
+User altered.
+USERNAME	 ACCOUNT_STATUS
+---------------- --------------------------------
+NOEL_VIEWER	 EXPIRED
+User altered.
+USERNAME	 PROFILE
+---------------- --------------
+NOEL_STAFF1	 NOEL_VIEWER_PR
+		 OFILE
+no rows selected
+##### 7. XOA user / role / profile (don dep)
+User dropped.
+User dropped.
+User dropped.
+Role dropped.
+Role dropped.
+Role dropped.
+Profile dropped.
+Profile dropped.
+USERNAME
+----------------
+NOEL_SHOP
