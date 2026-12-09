@@ -22,6 +22,14 @@ public class OrderRepo {
               FROM orders o
             """;
 
+    private static final String ITEMS_SQL = """
+            SELECT i.order_id, i.product_id, i.product_name, i.unit_price, i.qty, p.image_file, p.color
+              FROM order_items i JOIN products p ON p.id = i.product_id""";
+
+    private static final org.springframework.jdbc.core.RowMapper<Order.Item> ITEM_MAPPER = (rs, n) ->
+            new Order.Item(rs.getLong("product_id"), rs.getString("product_name"), rs.getLong("unit_price"),
+                    rs.getInt("qty"), noel.model.Product.imageUrl(rs.getString("image_file")), rs.getString("color"));
+
     public OrderRepo(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     public long create(String name, String phone, String address, String note, String coupon) {
@@ -75,7 +83,17 @@ public class OrderRepo {
             args.add("%" + q.trim() + "%");
         }
         sql.append(" ORDER BY o.id DESC");
-        return jdbc.query(sql.toString(), (rs, n) -> map(rs, false), args.toArray());
+        List<Order> orders = jdbc.query(sql.toString(), (rs, n) -> map(rs, false), args.toArray());
+        if (orders.isEmpty()) return orders;
+        // Nap dong hang cua tat ca don trong 1 truy van de hien "SP dau tien va N san pham khac"
+        Map<Long, List<Order.Item>> byOrder = new java.util.HashMap<>();
+        jdbc.query(ITEMS_SQL + " ORDER BY i.id", rs -> {
+            byOrder.computeIfAbsent(rs.getLong("order_id"), k -> new ArrayList<>()).add(ITEM_MAPPER.mapRow(rs, 0));
+        });
+        return orders.stream().map(o -> new Order(o.id(), o.customerName(), o.phone(), o.address(), o.note(),
+                o.couponCode(), o.subtotal(), o.discount(), o.shipFee(), o.total(), o.status(), o.statusLabel(),
+                o.nextAction(), o.cancellable(), o.createdAt(), o.itemCount(),
+                byOrder.getOrDefault(o.id(), List.of()), List.of())).toList();
     }
 
     public Map<String, Long> countByStatus() {
@@ -98,8 +116,7 @@ public class OrderRepo {
 
     private Order withDetails(Order o) {
         List<Order.Item> items = jdbc.query(
-                "SELECT product_id, product_name, unit_price, qty FROM order_items WHERE order_id = ? ORDER BY id",
-                (rs, n) -> new Order.Item(rs.getLong(1), rs.getString(2), rs.getLong(3), rs.getInt(4)), o.id());
+                ITEMS_SQL + " WHERE i.order_id = ? ORDER BY i.id", ITEM_MAPPER, o.id());
         List<Order.Event> history = jdbc.query(
                 "SELECT status, changed_at FROM order_status_history WHERE order_id = ? ORDER BY changed_at, id",
                 (rs, n) -> {

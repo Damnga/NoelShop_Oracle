@@ -49,7 +49,7 @@ public class ShopService {
             Product pr = p.get();
             int qty = Math.min(e.getValue(), Math.max(pr.stock(), 0));
             if (qty <= 0) qty = Math.min(e.getValue(), 1);        // het hang: giu 1 de bao loi khi dat
-            lines.add(new CartLine(pr.id(), pr.name(), pr.imageFile(), pr.color(), pr.price(), qty, pr.stock()));
+            lines.add(new CartLine(pr.id(), pr.name(), Product.imageUrl(pr.imageFile()), pr.color(), pr.price(), qty, pr.stock()));
         }
         int percent = coupons.activePercent(cart.coupon).orElse(0);
         if (percent == 0) cart.coupon = null;

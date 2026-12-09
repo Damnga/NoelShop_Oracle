@@ -8,7 +8,7 @@ public record Order(long id, String customerName, String phone, String address, 
                     OrderStatus status, String statusLabel, String nextAction, boolean cancellable,
                     LocalDateTime createdAt, int itemCount, List<Item> items, List<Event> history) {
 
-    public record Item(long productId, String name, long price, int qty) {
+    public record Item(long productId, String name, long price, int qty, String imageUrl, String color) {
         public long total() { return price * qty; }
     }
 

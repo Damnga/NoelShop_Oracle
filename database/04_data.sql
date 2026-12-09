@@ -1,39 +1,41 @@
 -- =====================================================================
 -- 04. Du lieu mau (moi bang >= 5 ban ghi)  (chay boi NOEL_SHOP)
 -- =====================================================================
+-- Danh muc theo thiet ke trong bao cao (thu tu hien tren menu)
 INSERT INTO categories (name) VALUES ('Cây thông');
-INSERT INTO categories (name) VALUES ('Đèn trang trí');
-INSERT INTO categories (name) VALUES ('Đồ treo cây');
+INSERT INTO categories (name) VALUES ('Trang trí');
+INSERT INTO categories (name) VALUES ('Đèn LED');
 INSERT INTO categories (name) VALUES ('Quà tặng');
-INSERT INTO categories (name) VALUES ('Trang trí nhà cửa');
-INSERT INTO categories (name) VALUES ('Phụ kiện hóa trang');
+INSERT INTO categories (name) VALUES ('Trang phục');
+INSERT INTO categories (name) VALUES ('Bánh kẹo');
 
--- Helper: them san pham theo ten danh muc
+-- 18 san pham (3 / danh muc). image_file = NULL -> giao dien hien o mau thay the,
+-- quan tri co the tai anh len. Ton kho ban dau da cong them so luong cac don mau.
 DECLARE
-  PROCEDURE p (cat VARCHAR2, nm VARCHAR2, pr NUMBER, old NUMBER, stk NUMBER, col VARCHAR2, d VARCHAR2, days NUMBER) IS
+  PROCEDURE p (cat VARCHAR2, nm VARCHAR2, pr NUMBER, old NUMBER, stk NUMBER, col VARCHAR2, img VARCHAR2, d VARCHAR2) IS
   BEGIN
     INSERT INTO products (category_id, name, description, price, old_price, stock, color, image_file, added_on)
-    SELECT id, nm, d, pr, old, stk, col, NULL, SYSDATE - days FROM categories WHERE name = cat;
+    SELECT id, nm, d, pr, old, stk, col, img, SYSDATE - 60 FROM categories WHERE name = cat;
   END;
 BEGIN
-  p('Cây thông','Cây thông Noel 1m2',450000,520000,40,'#2D6A4F','Cây thông xanh 1m2, tán dày, đế kim loại chắc chắn.',90);
-  p('Cây thông','Cây thông Noel 1m8',890000,1050000,25,'#1B4332','Cây thông 1m8, 600 nhánh, dễ lắp ráp.',90);
-  p('Cây thông','Cây thông tuyết 2m1',1590000,0,10,'#B7C9C2','Cây phủ tuyết trắng 2m1, phù hợp sảnh và cửa hàng.',60);
-  p('Đèn trang trí','Dây đèn LED 10m ánh ấm',119000,150000,80,'#D4A72C','Dây đèn LED 10m, 8 chế độ nhấp nháy, dùng điện.',80);
-  p('Đèn trang trí','Dây đèn thả sao băng',159000,0,60,'#F4D35E','Đèn thả sao băng 3m, ánh sáng trắng ấm.',45);
-  p('Đèn trang trí','Đèn lồng ông già Noel',219000,0,30,'#C1121F','Đèn lồng vải hình ông già Noel, cao 40cm.',5);
-  p('Đồ treo cây','Bộ 24 quả châu đỏ vàng',99000,129000,100,'#C1121F','Bộ 24 quả châu nhựa chống vỡ, đường kính 6cm.',70);
-  p('Đồ treo cây','Bộ 12 bông tuyết treo',69000,0,90,'#8ECAE6','Bông tuyết nhựa trong suốt, kèm dây treo.',40);
-  p('Đồ treo cây','Ngôi sao đỉnh cây vàng',79000,0,50,'#D4A72C','Ngôi sao gắn đỉnh cây, có đèn LED.',3);
-  p('Quà tặng','Hộp quà Noel size M',89000,0,70,'#9D0208','Hộp quà giấy cứng, nắp từ, kèm nơ.',60);
-  p('Quà tặng','Tất treo quà Noel',49000,0,120,'#C1121F','Tất len treo lò sưởi, dài 45cm.',55);
-  p('Quà tặng','Hộp nhạc quả cầu tuyết',259000,320000,20,'#457B9D','Quả cầu tuyết có nhạc, chạy pin.',30);
-  p('Trang trí nhà cửa','Vòng nguyệt quế treo cửa',189000,0,35,'#2D6A4F','Vòng lá thông 40cm, trang trí nơ đỏ.',50);
-  p('Trang trí nhà cửa','Thảm chùi chân Noel',129000,0,45,'#7F5539','Thảm cao su họa tiết tuần lộc, 40x60cm.',25);
-  p('Trang trí nhà cửa','Rèm cửa sổ tuyết rơi',249000,299000,18,'#CAD2C5','Rèm voan in họa tiết bông tuyết, 1m4 x 2m.',4);
-  p('Phụ kiện hóa trang','Mũ ông già Noel',59000,0,150,'#C1121F','Mũ nhung đỏ viền lông, freesize.',75);
-  p('Phụ kiện hóa trang','Bộ đồ ông già Noel người lớn',349000,420000,22,'#9D0208','Bộ 5 món: áo, quần, mũ, đai, râu.',20);
-  p('Phụ kiện hóa trang','Bờm sừng tuần lộc',39000,0,110,'#7F5539','Bờm sừng tuần lộc có chuông nhỏ.',2);
+  p('Cây thông','Cây thông Noel 1m2 xanh đậm',450000,0,40,'#2D6A4F',NULL,'Cây thông nhựa 1m2, tán dày, phù hợp bàn làm việc và góc nhỏ.');
+  p('Cây thông','Cây thông Noel 1m8 phủ tuyết',890000,1190000,15,'#1B4332','p2.jpg','Cây thông nhựa cao cấp, lá dày, phủ tuyết nhân tạo. Chân sắt chắc chắn, lắp ráp trong 10 phút.');
+  p('Cây thông','Cây thông Noel 2m1 sợi quang',1590000,1890000,8,'#10271F',NULL,'Cây thông 2m1 tích hợp sợi quang đổi màu, thích hợp phòng khách rộng.');
+  p('Trang trí','Bộ 24 quả châu đỏ và vàng',129000,169000,100,'#C1121F','p5.jpg','Bộ 24 quả châu nhựa chống vỡ, đường kính 6cm, kèm dây treo.');
+  p('Trang trí','Chuông vàng kèm nơ (bộ 6)',79000,99000,60,'#D4A72C','p6.jpg','Bộ 6 chuông vàng kèm nơ đỏ để treo cây thông hoặc cửa ra vào.');
+  p('Trang trí','Vòng nguyệt quế treo cửa',189000,0,35,'#2D6A4F',NULL,'Vòng lá thông 40cm, trang trí nơ đỏ và quả thông.');
+  p('Đèn LED','Dây đèn LED 10m nháy 8 chế độ',119000,0,100,'#D4A72C','p8.jpg','Dây đèn LED 10m, 8 chế độ nhấp nháy, ánh sáng vàng ấm.');
+  p('Đèn LED','Đèn ông già Noel phát sáng',189000,0,20,'#9D0208','p9.jpg','Ông già Noel trang trí có đèn LED, dùng pin, cao 30cm.');
+  p('Đèn LED','Rèm đèn LED thác nước 3x3m',329000,399000,30,'#F4D35E','p10.jpg','Rèm đèn thác nước 3x3m, 300 bóng LED, treo cửa sổ hoặc backdrop.');
+  p('Quà tặng','Quả cầu tuyết pha lê',279000,0,18,'#457B9D',NULL,'Quả cầu tuyết pha lê có nhạc, chạy pin, quà tặng ý nghĩa.');
+  p('Quà tặng','Gấu bông tuần lộc cao 35cm',219000,269000,35,'#7F5539','p11.jpg','Gấu bông tuần lộc mềm mại, cao 35cm.');
+  p('Quà tặng','Hộp quà Giáng sinh (bộ 3 cỡ)',99000,0,70,'#9D0208',NULL,'Bộ 3 hộp quà giấy cứng nắp từ, kèm nơ.');
+  p('Trang phục','Áo len họa tiết tuần lộc',299000,0,28,'#C1121F',NULL,'Áo len ấm họa tiết tuần lộc, freesize.');
+  p('Trang phục','Bộ đồ ông già Noel người lớn',390000,450000,12,'#9D0208',NULL,'Bộ 5 món: áo, quần, mũ, đai và râu.');
+  p('Trang phục','Mũ Noel nhung đỏ',35000,0,200,'#C1121F',NULL,'Mũ nhung đỏ viền lông, freesize.');
+  p('Bánh kẹo','Gậy kẹo sọc đỏ trắng (túi 12)',59000,0,120,'#C1121F',NULL,'Túi 12 gậy kẹo bạc hà sọc đỏ trắng.');
+  p('Bánh kẹo','Hộp bánh quy gừng (20 cái)',149000,0,45,'#B5651D',NULL,'Hộp 20 bánh quy gừng hình ông già Noel và cây thông.');
+  p('Bánh kẹo','Kẹo socola ông già Noel (hộp 12)',89000,0,80,'#7F1D1D',NULL,'Hộp 12 viên kẹo socola bọc giấy bạc hình ông già Noel.');
 END;
 /
 
@@ -60,54 +62,39 @@ BEGIN
 END;
 /
 
--- Don hang mau: di qua trigger nen ton kho + lich su tu cap nhat
+-- 5 don hang mau nhu trong bao cao (moi don: 1 cay thong 1m8 + 2 bo qua chau + 1 day den, ma NOEL2026)
+-- Di qua trigger nen ton kho + lich su trang thai tu cap nhat.
 DECLARE
   v_id NUMBER;
-  PROCEDURE new_order (nm VARCHAR2, ph VARCHAR2, ad VARCHAR2, cp VARCHAR2, nt VARCHAR2, days NUMBER) IS
+  PROCEDURE new_order (nm VARCHAR2, ph VARCHAR2, ad VARCHAR2, nt VARCHAR2, mins NUMBER) IS
   BEGIN
     INSERT INTO orders (customer_name, phone, address, coupon_code, note, created_at)
-    VALUES (nm, ph, ad, cp, nt, SYSTIMESTAMP - NUMTODSINTERVAL(days, 'DAY'))
+    VALUES (nm, ph, ad, 'NOEL2026', nt, SYSTIMESTAMP - NUMTODSINTERVAL(mins, 'MINUTE'))
     RETURNING id INTO v_id;
-  END;
-  PROCEDURE item (pname VARCHAR2, q NUMBER) IS
-  BEGIN
     INSERT INTO order_items (order_id, product_id, product_name, unit_price, qty)
-    SELECT v_id, id, name, price, q FROM products WHERE name = pname;
+      SELECT v_id, id, name, price, 1 FROM products WHERE name = 'Cây thông Noel 1m8 phủ tuyết';
+    INSERT INTO order_items (order_id, product_id, product_name, unit_price, qty)
+      SELECT v_id, id, name, price, 2 FROM products WHERE name = 'Bộ 24 quả châu đỏ và vàng';
+    INSERT INTO order_items (order_id, product_id, product_name, unit_price, qty)
+      SELECT v_id, id, name, price, 1 FROM products WHERE name = 'Dây đèn LED 10m nháy 8 chế độ';
+    sp_finalize_order(v_id);   -- tam tinh 1.267.000, giam 126.700, mien phi giao, tong 1.140.300
   END;
 BEGIN
-  new_order('Nguyễn Văn An','0912345678','12 Láng Hạ, Đống Đa, Hà Nội','NOEL2026',NULL,6);
-  item('Cây thông Noel 1m8',2); item('Dây đèn LED 10m ánh ấm',1);
-  sp_finalize_order(v_id);
+  new_order('Nguyễn Minh Anh','0901234567','12 Láng Hạ, phường Láng Hạ, quận Đống Đa, Hà Nội',NULL,50);
   UPDATE orders SET status='CONFIRMED' WHERE id=v_id;
   UPDATE orders SET status='SHIPPING'  WHERE id=v_id;
   UPDATE orders SET status='DONE'      WHERE id=v_id;
 
-  new_order('Trần Thị Bình','0987654321','45 Nguyễn Trãi, Thanh Xuân, Hà Nội','GIANGSINH','Gọi trước khi giao',5);
-  item('Cây thông Noel 1m8',2); item('Dây đèn LED 10m ánh ấm',1);
-  sp_finalize_order(v_id);
-  UPDATE orders SET status='CONFIRMED' WHERE id=v_id;
-  UPDATE orders SET status='SHIPPING'  WHERE id=v_id;
-  UPDATE orders SET status='DONE'      WHERE id=v_id;
-
-  new_order('Lê Hoàng Cường','0901112233','8 Trần Phú, Hà Đông, Hà Nội',NULL,NULL,3);
-  item('Bộ 24 quả châu đỏ vàng',1); item('Mũ ông già Noel',2);
-  sp_finalize_order(v_id);
+  new_order('Trần Quốc Bảo','0912345678','45 Hàng Bài, phường Hàng Bài, quận Hoàn Kiếm, Hà Nội',NULL,40);
   UPDATE orders SET status='CONFIRMED' WHERE id=v_id;
   UPDATE orders SET status='SHIPPING'  WHERE id=v_id;
 
-  new_order('Phạm Thu Dung','0933445566','21 Kim Mã, Ba Đình, Hà Nội','WELCOME5','Giao giờ hành chính',2);
-  item('Hộp nhạc quả cầu tuyết',1); item('Tất treo quà Noel',3);
-  sp_finalize_order(v_id);
+  new_order('Lê Thu Hà','0987654321','88 Trần Phú, phường Hải Châu 1, quận Hải Châu, Đà Nẵng','Gói quà giúp mình nhé',30);
   UPDATE orders SET status='CONFIRMED' WHERE id=v_id;
 
-  new_order('Đỗ Minh Em','0977889900','99 Cầu Giấy, Cầu Giấy, Hà Nội',NULL,NULL,1);
-  item('Cây thông tuyết 2m1',1);
-  sp_finalize_order(v_id);
+  new_order('Phạm Đức Long','0933111222','21 Nguyễn Huệ, phường Bến Nghé, quận 1, TP Hồ Chí Minh',NULL,20);
 
-  new_order('Vũ Thị Phương','0966778899','5 Giải Phóng, Hai Bà Trưng, Hà Nội','SINHVIEN','Khách hủy vì đổi ý',1);
-  item('Bộ đồ ông già Noel người lớn',1); item('Bờm sừng tuần lộc',2);
-  sp_finalize_order(v_id);
-  UPDATE orders SET status='CANCELLED' WHERE id=v_id;
+  new_order('Võ Ngọc Mai','0868222333','15 Lê Lợi, phường Thạch Thang, quận Hải Châu, Đà Nẵng',NULL,10);
 END;
 /
 COMMIT;
