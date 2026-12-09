@@ -1,0 +1,10 @@
+.env
+*.env
+server_info.md
+application-local.properties
+target/
+.idea/
+.vscode/
+*.log
+*.dmp
+*.docx
